@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Frist Website">
+    <title>Hail thee!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            color: #001f3f;
+            line-height: 1.6;
+        }
+        header {
+            background-color: #001f3f;
+            color: #ffffff;
+            text-align: center;
+            padding: 35px 15px;
+        }
+        header h1 {
+            margin-bottom: 15px;
+        }
+        header p {
+            color: #d9e6f2;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            list-style: none;
+            margin-top: 15px;
+        }
+        nav li {
+            width: 180px;
+        }
+        nav a {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ffffff;
+            border-radius: 8px;
+            color: #ffffff;
+            background-color: #003366;
+            text-align: center;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        nav a:hover {
+            background-color: #ffffff;
+            color: #001f3f;
+        }
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+        }
+        section {
+            margin: 35px 0;
+            scroll-margin-top: 15px;
+        }
+        h2 {
+            color: #001f3f;
+            border-bottom: 3px solid #001f3f;
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+        }
+        h3 {
+            color: #001f3f;
+            margin: 12px 0 8px 0;
+        }
+        h4 {
+            color: #003366;
+            margin-top: 12px;
+            margin-bottom: 4px;
+            font-size: 15px;
+        }
+        h5{
+            color: #003366;
+            margin-top: 10px;
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+        .card {
+            background-color: #ffffff;
+            padding: 20px;
+            border: 2px solid #001f3f;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 31, 63, 0.1);
+            margin-bottom: 20px;
+        }
+        .team-grid .card {
+            margin-bottom: 0;
+        }
+        .card img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 1px solid #001f3f;
+        }
+        .card.rectangle img {
+            border-radius: 10px;
+            width: 600px;
+            height: 200px;
+        }
+        .card ul {
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+        .card li {
+            margin: 4px 0;
+        }
+
+        
+        #skills ul {
+            padding-left: 25px;
+        }
+        #skills li {
+            margin: 8px 0;
+        }
+
+        
+        .project-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        
+        .table-container {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #ffffff;
+        }
+        caption {
+            font-weight: bold;
+            padding: 12px;
+            color: #001f3f;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #001f3f;
+            text-align: left;
+        }
+        thead {
+            background-color: #001f3f;
+            color: #ffffff;
+        }
+        tbody tr:nth-child(even) {
+            background-color: #f0f4f8;
+        }
+
+        
+        a {
+            color: #003366;
+            font-weight: bold;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+
+       
+        form {
+            background-color: #ffffff;
+            padding: 20px;
+            border: 2px solid #001f3f;
+            border-radius: 10px;
+        }
+        fieldset {
+            border: 1px solid #001f3f;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        legend {
+            color: #001f3f;
+            font-weight: bold;
+            padding: 0 8px;
+        }
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+            color: #001f3f;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            margin-top: 5px;
+            border: 1px solid #001f3f;
+            border-radius: 5px;
+            font: inherit;
+            color: #001f3f;
+            background-color: #ffffff;
+        }
+        .choice {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .choice input {
+            width: auto;
+        }
+        .choice label {
+            margin-top: 10px;
+            font-weight: normal;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: 2px solid #003366;
+            border-color: #003366;
+        }
+        button {
+            background-color: #001f3f;
+            color: #ffffff;
+            border: 2px solid #001f3f;
+            padding: 12px 25px;
+            border-radius: 5px;
+            margin-top: 15px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        button:hover {
+            background-color: #ffffff;
+            color: #001f3f;
+        }
+
+        
+        footer {
+            background-color: #001f3f;
+            color: #ffffff;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+        }
+        footer a {
+            color: #ffffff;
+            display: inline-block;
+            margin-top: 8px;
+        }
+        .small-text {
+            font-size: 13px;
+            color: #003366;
+            margin-top: 10px;
+        }
+
+        .video-container {
+    width: 100%;
+}
+
+        
+        @media screen and (max-width: 768px) {
+            .team-grid,
+            .project-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media screen and (max-width: 375px) {
+            header h1 {
+                font-size: 24px;
+            }
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+            main {
+                padding: 15px;
+            }
+            h2 {
+                font-size: 21px;
+            }
+            th, td {
+                padding: 8px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="home">
+        <h1>Hail thee!</h1>
+        <p>IT Student Portfolio</p>
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="#about-us">About Us</a></li>
+                <li><a href="#skills">Group Skills</a></li>
+                <li><a href="#coursework">Coursework</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#register">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="about-us">
+            <h2>About Us</h2>
+            <div class="team-grid">
+
+            </div>
+
+                <article class="card">
+                    <img src="assets/karl.jpg" alt="Member 1 Photo">
+                    <h3>Karl Matthew Garcia</h3>
+                    <p><strong>Role:</strong> Taga luto ng pancit canton</p>
+                    
+                    <h4>Education</h4>
+                    <p>BS in Information Technology - PUP STC (2026 - Present)</p>
+                    
+                    <h4>Skills</h4>
+                    <ul>
+                        <li>Python, Java, C++, C language (Beginner)</li>
+                        <li>Team collaboration</li>
+                        <li>Problem-solving</li>
+                        <li>Good listener</li>
+                        <li>Adaptability</li>
+                    </ul>
+                    
+                    <h4>Achievements</h4>
+                    <ul>
+                        <li>Completed senior high school with TVL-ICT and graduated.</li>
+                        <li>Passed the PUPCET</li>
+                    </ul>
+
+                    <h5>Hobby</h5>
+                    <ul>
+                        <li>Mobile/PC gaming</li>
+                        <li>Watching anime/movies</li>
+                        <li>Playing Chess</li>
+                    </ul>
+
+                </article>
+
+                <article class="card">
+                    <img src="assets/Nordic.jpg" alt="Member 2 Photo">
+                    <h3>Nordic Garcia</h3>
+                    <p><strong>Role:</strong> Taga masahe ng paa</p>
+                    
+                    <h4>Education</h4>
+                    <p>BS in Information Technology - PUP STC (2026 - Present)</p>
+                    
+                    <h4>Skills</h4>
+                    <ul>
+                        <li>Baking</li>
+                        <li>Cooking</li>
+                        <li>Nonchalant</li>
+                    </ul>
+                    
+                    <h4>Achievements</h4>
+                    <ul>
+                        <li>Completed Senior High School with TVL-ICT (Animation and Technical Drafting)</li>
+                        <li>Completed BPP and Cookery at CBIS</li>
+                        <li>Passed the PUPCET ng walang review (hanggang ngayon ayaw mag review)</li>
+                        <li>Kayang kumain ng 6 rice sa Mang Inasal</li>
+                        <li>Completed Baking and Culinary Arts at our local tesda accredited center</li>
+                    </ul>
+
+                    <h5>Hobby</h5>
+                    <ul>
+                        <li>Baking</li>
+                        <li>Cooking</li>
+                        <li>Exploring</li>
+                        <li>Gumala</li>
+                        <li>Kumain</li>
+                    </ul>
+                </article>
+
+                <article class="card">
+                    <img src="assets/Angelo.jpg" alt="Member 3 Photo">
+                    <h3>Iam Angelo Mori S. Salazar</h3>
+                    <p><strong>Role:</strong> Malakas mag-ml</p>
+                    
+                    <h4>Education</h4>
+                    <p>BS in Information Technology - PUP STC (2026 - Present)</p>
+                    
+                    <h4>Skills</h4>
+                    <ul>
+                        <li>Cooking</li>
+                        <li>Time Management</li>
+                        <li>Basic Engineering Principles</li>
+                        <li>Electrical Wiring</li>
+                        <li>Hands-on Workshop</li>
+                    </ul>
+                    
+                    <h4>Achievements</h4>
+                    <ul>
+                        <li>Consistent with High Honors</li>
+                        <li>Consistent Perfect Attendance</li>
+                        <li>Chess Tournament 2nd Place (2024)</li>
+                        <li>G11-12 MLBB Champion</li>
+                        <li>School Mr. & Ms. Olympian Representative (2024)</li>
+                    </ul>
+
+                    <h5>Hobby</h5>
+                    <ul>
+                        <li>Playing Online Games</li>
+                        <li>Music</li>
+                        <li>Lifting</li>
+                        <li>Playing Chess</li>
+                    </ul>
+                </article>
+
+                <article class="card">
+                    <img src="assets/Alfonso.jpg" alt="Member 4 Photo">
+                    <h3>Alfonso M. Gonzaga</h3>
+                    <p><strong>Role:</strong> Nag m-macro sa roblox</p>
+                    
+                    <h4>Education</h4>
+                    <p>BS in Information Technology - PUP STC (2026 - Present)</p>
+                    
+                    <h4>Skills</h4>
+                    <ul>
+                        <li>Flexible</li>
+                        <li>Time Management</li>
+                        <li>Building Stuff</li>
+                        <li>Malakas magbuhat sa kabila ng lahat ng sakit</li>
+                    </ul>
+                    
+                    <h4>Achievements</h4>
+                    <ul>
+                        <li>Consistent with Honors</li>
+                        <li>Finished SHS</li>
+                        <li>Passed PUPCET</li>
+                    </ul>
+
+                    <h5>Hobby</h5>
+                    <ul>
+                        <li>Playing Online Games</li>
+                        <li>Kayang maka 6 rice sa Mang Inasal</li>
+                        <li>Lifting</li>
+                    </ul>
+                </article>
+        </section>
+
+        <section id="skills">
+            <h2>The Groups Technical Skills</h2>
+            <div class="card">
+                <ul>
+                    <li>HTML5 Web Development</li>
+                    <li>CSS3 Styling</li>
+                    <li>Programming</li>
+                    <li>Computer Troubleshooting</li>
+                    <li>Magluto ng Canton</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="coursework">
+            <h2>Weekly Laboratory Coursework</h2>
+            <div class="table-container">
+                <table>
+                    <caption>COMP001 Laboratory Activities</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Week</th>
+                            <th scope="col">Activity</th>
+                            <th scope="col">Description</th>
+                            <th scope="col">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Week 7-8</th>
+                            <td>Topology and IP conversion</td>
+                            <td>Conversion and LAN Drawing</td>
+                            <td>Completed</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Week 10</th>
+                            <td>HTML Elements and Attributes</td>
+                            <td>Form creation Challenge</td>
+                            <td>Completed</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Week 12-13</th>
+                            <td>CSS Styling and Html structure</td>
+                            <td>Designing a webpage about IT profiles</td>
+                            <td>Completed</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Vacation</th>
+                            <td>Magpahinga at mag-enjoy</td>
+                            <td>Gawin mga gusto q</td>
+                            <td>TBA</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>Projects</h2>
+            <div class="project-container">
+                <article class="card rectangle">
+                    <img src="assets/FirstProject.png" alt="Computer screen displaying programming code">
+                    <h3>The Groups First Website</h3>
+                    <p>
+                        Our very first own website about our student profiles annd some personal information to know us!! Made with HTML and CSS.
+                    </p>
+                </article>
+                <article class="card">
+                    <h3>Laboratory Demonstration</h3>
+                    <p>
+                        Come inside of our laboratory!!
+                    </p>
+                    <video controls class="video-container" poster="assets/Poster.jpg">
+                        <source src="Example.mp4" type="video/mp4">
+                    </video>
+                    <p class="small-text">
+                        This is an example.
+                        Source: Tiktok
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section id="resources">
+            <h2>Mga Pinagkuhanan ng kaalaman</h2>
+            <p>
+                Mas matututo ka dito bai
+                <a href="https://www.w3schools.com/html/" target="_blank" rel="noopener noreferrer">
+                    W3Schools HTML Tutorial
+                </a>.
+            </p>
+        </section>
+
+        <section id="register">
+            <h2>Project Inquiry</h2>
+            <form action="#" method="post">
+                <fieldset>
+                    <legend>Contact Our Group</legend>
+                    <label for="name">Full Name:</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" minlength="2" maxlength="50" required>
+                    
+                    <label for="email">Email Address:</label>
+                    <input type="email" id="email" name="email" placeholder="WonderHoyy@gmail.com" required>
+                    
+                    <label>What Are You?</label>
+                    <div class="choice">
+                        <input type="radio" id="student" name="student_type" value="student" required>
+                        <label for="student">Student</label>
+                    </div>
+                    <div class="choice">
+                        <input type="radio" id="graduate" name="student_type" value="graduate">
+                        <label for="graduate">Graduate / Professor</label>
+                    </div>
+                    
+                    <label for="interest">What pique your interest,Traveller?</label>
+                    <select id="interest" name="interest" required>
+                        <option value="">Choose an area</option>
+                        <option value="web">Web Development</option>
+                        <option value="programming">Programming</option>
+                        <option value="design">Web Design</option>
+                    </select>
+                    
+                    <label for="message">Your Message:</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Sabihin mo na ang gusto mong sabihin TwT..." minlength="10" maxlength="500" required></textarea>
+                    
+                    <div class="choice">
+                        <input type="checkbox" id="privacy" name="privacy" required>
+                        <label for="privacy">Lo, by mine own hand and sovereign will, I hereby grant thee leave to make use of mine personal information. Let it be known throughout the realm that I freely bestow mine consent, without force, deceit, nor compulsion, and that thou mayst employ such information for the purposes duly proclaimed.</label>
+                    </div>
+                    
+                    <button type="submit">Submit Inquiry</button>
+                    <p class="small-text">
+                        Dont Worry, Traveller!: Know ye, that the information herein requested shall be sought for no other purpose than the inquiry concerning this humble sample project, and for naught else within the realm.
+                    </p>
+                </fieldset>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>Group Portfolio namin to.</p>
+        <a href="#home">Back to Top</a>
+    </footer>
+</body>
+</html>
